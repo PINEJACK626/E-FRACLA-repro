@@ -1,0 +1,14 @@
+seed: 7
+data:
+  n_nodes: 200
+  n_features: 32
+  n_windows: 8
+  fraud_rate: 0.08
+  drift_strength: 0.6
+train:
+  batch_size: 64
+  lr: 0.001
+  epochs_per_window: 1
+  buffer_capacity: 80
+  drift_alpha: 0.01
+  device: cpu
