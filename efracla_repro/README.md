@@ -1,6 +1,10 @@
 # E-FRACLA Reproducibility Package (Reviewer-Facing)
 
-This repository provides a **reviewer-facing reproducibility package** for the manuscript proposing **E-FRACLA** for dynamic e-commerce fraud detection.
+This repository provides a reference implementation of the E-FRACLA framework used in our manuscript. 
+It includes the core model components, baseline implementations, training workflow, and a lightweight 
+synthetic demonstration that allows reviewers to verify the methodological correctness, training 
+protocol, and continual learning evaluation pipeline in a resource-efficient manner.
+
 
 ## What is included
 
