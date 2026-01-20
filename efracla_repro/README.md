@@ -1,9 +1,7 @@
-# E-FRACLA Reproducibility Package (Reviewer-Facing)
+# E-FRACLA Reproducibility Package
 
-This repository provides a reference implementation of the E-FRACLA framework used in our manuscript. 
-It includes the core model components, baseline implementations, training workflow, and a lightweight 
-synthetic demonstration that allows reviewers to verify the methodological correctness, training 
-protocol, and continual learning evaluation pipeline in a resource-efficient manner.
+This repository provides a reference implementation of the E-FRACLA framework used in our manuscript. It includes the core model components, baseline implementations, training workflow, and a lightweight demonstration experiment that allows users to verify the methodological correctness, training protocol, and continual learning evaluation workflow in a resource-efficient manner.
+
 
 
 ## What is included
@@ -21,8 +19,8 @@ This package contains:
 4. **Unified training and evaluation scripts**, supporting ACC, F1, BWT, and FWT metrics.
 5. **Configuration files** (`configs/*.yaml`) that define experiment settings and model parameters.
 
-The synthetic demo is provided to allow reviewers to examine the full learning pipeline without 
-requiring access to proprietary datasets. The same codebase was used for the real-data experiments 
+This package enables users to examine the full learning pipeline without requiring access to 
+proprietary datasets. The same codebase was used for the real-data experiments 
 in the manuscript, with different data loaders and preprocessing modules.
 
 ### Baseline sources
@@ -95,6 +93,15 @@ The following files correspond to the baseline models evaluated in our manuscrip
 These implementations follow the methodological principles described in their corresponding 
 original publications.
 
+## Code and Data Availability
+
+The implementation provided in this repository illustrates the complete training and evaluation
+pipeline of the E-FRACLA framework. Due to data privacy and platform restrictions, the original
+transaction datasets used in the manuscript cannot be redistributed.
+
+Upon acceptance of the manuscript, we will release the full data preprocessing scripts,
+dataset loaders, and configuration files required to reproduce the real-data experiments
+reported in the paper.
 
 ## License
 
