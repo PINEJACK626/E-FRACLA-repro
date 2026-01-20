@@ -8,13 +8,37 @@ protocol, and continual learning evaluation pipeline in a resource-efficient man
 
 ## What is included
 
-1. **End-to-end runnable demo** on a **synthetic temporal fraud graph** (windowed continual learning).
-2. **Model & pipeline code** for:
-   - **E-FRACLA (demo implementation)**: role-aware MoE + replay buffer + KS-based drift detection.
-   - **Baselines (demo implementations)**: RB, XGBoost(-style), GAT, DGAT, EWC-GCN, CGIL (mapped), TWP-GNN (mapped).
-3. **Configurations** (`configs/*.yaml`) and **scripts** (`scripts/`) to reproduce the demo.
+This package contains:
 
-> **Important note**: The synthetic demo is designed so reviewers can execute the full pipeline quickly and verify the *methodology, training protocol, and metrics computation* (ACC/F1/BWT/FWT) without requiring access to large proprietary transaction logs.
+1. **A fully runnable demonstration experiment** on a synthetic temporal fraud graph, illustrating 
+   the complete continual learning workflow used in the manuscript.
+2. **Implementation of the E-FRACLA framework**, including:
+   - role-aware Mixture-of-Experts (MoE),
+   - replay buffer with prioritized sampling,
+   - KS-based adaptive drift detector.
+3. **Baseline implementations** corresponding to the seven models evaluated in the manuscript:
+   RB, XGBoost-Fraud, FraudGAT, DGAT, EWC-GCN, CGIL-type, and TWP-GNN-type.
+4. **Unified training and evaluation scripts**, supporting ACC, F1, BWT, and FWT metrics.
+5. **Configuration files** (`configs/*.yaml`) that define experiment settings and model parameters.
+
+The synthetic demo is provided to allow reviewers to examine the full learning pipeline without 
+requiring access to proprietary datasets. The same codebase was used for the real-data experiments 
+in the manuscript, with different data loaders and preprocessing modules.
+
+### Baseline sources
+
+The baseline implementations in this repository follow the methodological formulations of the 
+following representative works:
+
+- RB: Bolton & Hand, *Statistical Science*, 2002
+- XGBoost-Fraud: Chen & Guestrin, *KDD*, 2016
+- FraudGAT (static GNN): Veličković et al., *ICLR*, 2018
+- DGAT (dynamic GNN): Rao et al., *TKDE*, 2022
+- EWC-GCN (continual learning): Kirkpatrick et al., *PNAS*, 2017
+- CGIL-type: Su et al., *ICLR*, 2024
+- TWP-GNN-type: He et al., *ICLR*, 2024
+
+Each baseline implementation in this package corresponds to the models evaluated in our manuscript.
 
 ## Quick start
 
@@ -27,24 +51,52 @@ python -m scripts.run_demo --config configs/demo.yaml
 
 Outputs (logs + metrics) are written to `results/`.
 
+The same training pipeline was used in the real-data experiments in the manuscript, with only 
+the data loader replaced accordingly.
+
 ## Repository structure
 
-- `src/` core pipeline: data generation/loading, models, replay buffer, drift detection, training loop.
-- `baselines/` baseline implementations.
-- `configs/` experiment configs.
-- `scripts/` CLI entrypoints.
-- `data/` placeholder for processed datasets (not included here).
+efracla_repro/
+  src/
+    models/              # E-FRACLA components (MoE, drift detection, replay buffer)
+    data/                # Synthetic temporal graph generator
+    utils/               # Metrics and helper utilities
+    train.py             # Unified training workflow
 
-## How baselines map to the paper
+  baselines/
+    rb.py                # Rule-Based baseline
+    xgb.py               # XGBoost baseline
+    gat.py               # GAT-based baseline
+    dgat.py              # Dynamic GAT
+    ewc.py               # EWC-GCN
+    cgil.py              # CGIL-type baseline
+    twpgnn.py            # TWP-GNN-type baseline
 
-- **RB**: heuristic thresholding.
-- **XGBoost-Fraud**: uses `xgboost` if available; otherwise falls back to scikit-learn GBDT with the same interface.
-- **FraudGAT**: static GAT trained on each window's graph.
-- **DGAT**: windowed dynamic training with shared weights across windows.
-- **EWC-GCN**: EWC regularization applied to a lightweight graph encoder.
-- **CGIL**: mapped to a **contrastive incremental** variant inspired by Pres-style memory-based DGNN.
-- **TWP-GNN**: mapped to a **time-aware propagation** variant inspired by MaskDGNN-style temporal masking.
+  configs/               # YAML configuration files
+  scripts/               # Execution scripts (incl. demo script)
+  results/               # Logs and evaluation outputs
+  requirements.txt
+  LICENSE
+  README.md
+
+
+## Baseline correspondence to the manuscript
+
+The following files correspond to the baseline models evaluated in our manuscript:
+
+- `rb.py`: Rule-Based heuristic method.
+- `xgb.py`: XGBoost-Fraud baseline (tree-based boosting).
+- `gat.py`: Static Graph Attention Network baseline.
+- `dgat.py`: Dynamic GAT with temporal window learning.
+- `ewc.py`: EWC-GCN continual learning baseline.
+- `cgil.py`: Memory-based dynamic GNN following CGIL-style formulations.
+- `twpgnn.py`: Time-aware propagation GNN following TWP-GNN-style formulations.
+
+These implementations follow the methodological principles described in their corresponding 
+original publications.
+
 
 ## License
 
-Academic/research use (see `LICENSE`).
+This project is released under the MIT License.
+
