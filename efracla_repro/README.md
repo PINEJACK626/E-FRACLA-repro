@@ -54,28 +54,31 @@ the data loader replaced accordingly.
 
 ## Repository structure
 
+~~~text
 efracla_repro/
-src/
-models/ # E-FRACLA components (MoE, drift detection, replay buffer)
-data/ # Synthetic temporal graph generator
-utils/ # Metrics and helper utilities
-train.py # Unified training workflow
+  src/
+    models/              # E-FRACLA components (MoE, drift detection, replay buffer)
+    data/                # Synthetic temporal graph generator
+    utils/               # Metrics and helper utilities
+    train.py             # Unified training workflow
 
-baselines/
-rb.py # Rule-Based baseline
-xgb.py # XGBoost baseline
-gat.py # GAT-based baseline
-dgat.py # Dynamic GAT
-ewc.py # EWC-GCN
-cgil.py # CGIL-type baseline
-twpgnn.py # TWP-GNN-type baseline
+  baselines/
+    rb.py                # Rule-Based baseline
+    xgb.py               # XGBoost baseline
+    gat.py               # GAT-based baseline
+    dgat.py              # Dynamic GAT
+    ewc.py               # EWC-GCN
+    cgil.py              # CGIL-type baseline
+    twpgnn.py            # TWP-GNN-type baseline
 
-configs/ # YAML configuration files
-scripts/ # Execution scripts (incl. demo script)
-results/ # Logs and evaluation outputs
-requirements.txt
-LICENSE
-README.md
+  configs/               # YAML configuration files
+  scripts/               # Execution scripts (incl. demo script)
+  results/               # Logs and evaluation outputs
+  requirements.txt
+  LICENSE
+  README.md
+~~~
+
 
 
 ## Baseline correspondence to the manuscript
